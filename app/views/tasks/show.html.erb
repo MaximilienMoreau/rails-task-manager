@@ -1,0 +1,24 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0"><%= @task.title %></h1>
+    <div class="d-flex gap-2">
+      <%= link_to "Edit", edit_task_path(@task), class: "btn btn-outline-secondary" %>
+      <%= link_to "Back", tasks_path, class: "btn btn-outline-primary" %>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <p class="mb-3"><%= @task.details %></p>
+
+      <p class="mb-0">
+        Status:
+        <% if @task.completed %>
+          <span class="badge text-bg-success">Completed</span>
+        <% else %>
+          <span class="badge text-bg-warning">Not completed</span>
+        <% end %>
+      </p>
+    </div>
+  </div>
+</div>
